@@ -1,0 +1,55 @@
+[project]
+name = "techtrvlr-agent"
+version = "0.1.0"
+description = "AI Instagram Content Agent for Tech & Travel in Africa using MCP Architecture"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+authors = [
+    {name = "Akeem Ashaolu", email = "ashaoluakeem@gmail.com"}
+]
+keywords = ["instagram", "ai", "mcp", "africa", "tech", "content-generation"]
+
+dependencies = [
+    "openai>=1.108.1",
+    "python-dotenv>=1.1.1",
+    "aiohttp>=3.10.0",
+    "schedule>=1.2.2",
+    "pillow>=11.3.0",
+    "python-dateutil>=2.9.0.post0",
+    "feedparser>=6.0.12",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.24.0",
+    "black>=24.0.0",
+    "ruff>=0.8.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+# Simple build configuration for flat structure
+[tool.hatch.build.targets.wheel]
+packages = ["."]
+exclude = [
+    "/.git",
+    "/.pytest_cache", 
+    "/__pycache__",
+    "*.pyc",
+    ".env",
+    ".env.*",
+    "content_history.json",
+    "test_*.py",
+]
+
+[tool.ruff]
+line-length = 88
+target-version = "py311"
+
+[tool.black]
+line-length = 88
+target-version = ['py311']
