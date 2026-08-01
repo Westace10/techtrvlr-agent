@@ -13,10 +13,17 @@ pip-delete-this-directory.txt
 # Environment variables
 .env
 .env.*
+!.env.example
 
 # Data files
 content_history.json
 *.log
+*.db
+*.backup
+daily_posts/
+intelligence_output/
+test_*.jpg
+test_image_*.jpg
 
 # IDE
 .vscode/
